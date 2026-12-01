@@ -1,0 +1,453 @@
+
+/* ========================================
+   PORTFOLIOBUILDER
+   WEBSITE-WIDE INTERACTIONS
+======================================== */
+
+:root {
+  --interaction-purple: #6847f5;
+  --interaction-green: #a1c635;
+  --interaction-text: #17201d;
+  --interaction-muted: #68716d;
+  --interaction-border: #dde2da;
+
+  --interaction-fast: 180ms;
+  --interaction-normal: 280ms;
+  --interaction-slow: 450ms;
+
+  --interaction-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================================
+   PAGE TRANSITIONS
+======================================== */
+
+.homepage,
+.template-gallery-page,
+.projects-page,
+.editor-preview-wrapper {
+  animation: workspacePageEnter 0.4s ease both;
+}
+
+@keyframes workspacePageEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   TEXT WRAPPING
+======================================== */
+
+.homepage h1,
+.homepage h2,
+.template-gallery-page h1,
+.template-gallery-page h2,
+.projects-page h1,
+.projects-page h2,
+.login-page h1 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.home-hero-description,
+.gallery-description,
+.projects-intro,
+.login-description {
+  text-wrap: pretty;
+}
+
+/* ========================================
+   BUTTON INTERACTIONS
+======================================== */
+
+.home-primary-button,
+.home-outline-button,
+.home-nav-button,
+.gallery-start-button,
+.gallery-preview-btn,
+.gallery-use-btn,
+.gallery-modal-use,
+.projects-create-button,
+.project-continue-button,
+.project-card-actions button,
+.login-submit-button,
+.editor-preview-launch,
+.editor-preview-back,
+.editor-preview-fullscreen {
+  transition:
+    background-color var(--interaction-normal) ease,
+    color var(--interaction-normal) ease,
+    border-color var(--interaction-normal) ease,
+    box-shadow var(--interaction-normal) ease,
+    transform var(--interaction-normal)
+      var(--interaction-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-primary-button:hover,
+  .home-outline-button:hover,
+  .home-nav-button:hover,
+  .gallery-start-button:hover,
+  .gallery-preview-btn:hover,
+  .gallery-use-btn:hover,
+  .gallery-modal-use:hover,
+  .projects-create-button:hover,
+  .project-continue-button:hover,
+  .editor-preview-launch:hover,
+  .editor-preview-fullscreen:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.home-primary-button:active,
+.home-outline-button:active,
+.home-nav-button:active,
+.gallery-preview-btn:active,
+.gallery-use-btn:active,
+.gallery-modal-use:active,
+.projects-create-button:active,
+.project-continue-button:active,
+.login-submit-button:not(:disabled):active,
+.editor-preview-launch:active,
+.editor-preview-fullscreen:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   NAVIGATION INTERACTIONS
+======================================== */
+
+.home-navbar nav > a:not(.home-nav-button),
+.gallery-navbar nav > a:not(.gallery-start-button),
+.projects-page .nav-links > a {
+  position: relative;
+  transition: color var(--interaction-fast) ease;
+}
+
+.home-navbar nav > a:not(.home-nav-button)::after,
+.gallery-navbar nav > a:not(.gallery-start-button)::after,
+.projects-page .nav-links > a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform var(--interaction-normal)
+    var(--interaction-ease);
+}
+
+@media (hover: hover) {
+  .home-navbar nav > a:not(.home-nav-button):hover,
+  .gallery-navbar nav > a:not(.gallery-start-button):hover,
+  .projects-page .nav-links > a:hover {
+    color: var(--interaction-purple);
+  }
+
+  .home-navbar nav > a:not(.home-nav-button):hover::after,
+  .gallery-navbar nav > a:not(.gallery-start-button):hover::after,
+  .projects-page .nav-links > a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ========================================
+   TEMPLATE CARD INTERACTIONS
+======================================== */
+
+.home-template-card,
+.gallery-template-card,
+.project-card {
+  transition:
+    transform var(--interaction-normal)
+      var(--interaction-ease),
+    box-shadow var(--interaction-normal) ease,
+    border-color var(--interaction-normal) ease;
+}
+
+.home-template-image,
+.gallery-template-thumbnail,
+.project-thumbnail {
+  overflow: hidden;
+}
+
+.home-mini-site,
+.gallery-template-mini,
+.project-mini-website {
+  transition:
+    transform var(--interaction-slow)
+    var(--interaction-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-template-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .gallery-template-thumbnail:hover {
+    cursor: pointer;
+  }
+}
+
+/* ========================================
+   COLOR PALETTE INTERACTIONS
+======================================== */
+
+.gallery-color-dot,
+.gallery-modal-colors span,
+.home-modal-colors span {
+  transition:
+    transform var(--interaction-fast) ease,
+    box-shadow var(--interaction-fast) ease;
+}
+
+@media (hover: hover) {
+  .gallery-color-dot:hover,
+  .gallery-modal-colors span:hover,
+  .home-modal-colors span:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 2px rgba(23, 32, 29, 0.12);
+  }
+}
+
+/* ========================================
+   POPUP ANIMATIONS
+======================================== */
+
+.gallery-modal-overlay {
+  animation: workspaceOverlayEnter 0.2s ease both;
+}
+
+.gallery-modal {
+  animation: workspaceModalEnter 0.3s
+    var(--interaction-ease) both;
+}
+
+@keyframes workspaceOverlayEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes workspaceModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gallery-modal-close,
+.gallery-modal-arrow {
+  transition:
+    background-color var(--interaction-fast) ease,
+    color var(--interaction-fast) ease,
+    box-shadow var(--interaction-fast) ease;
+}
+
+/* ========================================
+   ACCOUNT DROPDOWN
+======================================== */
+
+.home-account-dropdown,
+.projects-page .account-dropdown {
+  animation: workspaceDropdownEnter 0.2s
+    var(--interaction-ease) both;
+}
+
+@keyframes workspaceDropdownEnter {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ========================================
+   INPUT INTERACTIONS
+======================================== */
+
+.login-input-wrapper,
+.gallery-filter-search,
+.projects-search,
+.projects-sort,
+.project-rename-form input {
+  transition:
+    border-color var(--interaction-fast) ease,
+    background-color var(--interaction-fast) ease,
+    box-shadow var(--interaction-fast) ease;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.homepage a:focus-visible,
+.homepage button:focus-visible,
+.template-gallery-page a:focus-visible,
+.template-gallery-page button:focus-visible,
+.gallery-template-thumbnail:focus-visible,
+.gallery-modal button:focus-visible,
+.projects-page a:focus-visible,
+.projects-page button:focus-visible,
+.projects-page select:focus-visible,
+.login-page a:focus-visible,
+.login-page button:focus-visible,
+.editor-preview-toolbar button:focus-visible,
+.editor-preview-launch:focus-visible,
+.editor-preview-exit:focus-visible {
+  outline: 2px solid var(--interaction-purple);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVE SAFETY
+======================================== */
+
+.homepage,
+.template-gallery-page,
+.projects-page,
+.editor-preview-wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-hero-content,
+.home-hero-visual,
+.home-heading-copy,
+.home-template-card,
+.gallery-template-card,
+.gallery-modal-left,
+.gallery-modal-right,
+.project-card,
+.project-card-details {
+  min-width: 0;
+}
+
+.home-template-card,
+.gallery-template-card,
+.project-card {
+  max-width: 100%;
+}
+
+.gallery-modal-right,
+.project-card-details {
+  overflow-wrap: break-word;
+}
+
+.homepage img,
+.template-gallery-page img,
+.projects-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========================================
+   TABLET ADJUSTMENTS
+======================================== */
+
+@media (max-width: 900px) {
+  .home-navbar nav,
+  .gallery-navbar nav,
+  .projects-page .nav-links {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .home-hero-content,
+  .home-hero-visual {
+    min-width: 0;
+  }
+
+  .gallery-modal-left,
+  .gallery-modal-right {
+    max-width: 100%;
+  }
+}
+
+/* ========================================
+   MOBILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 600px) {
+  .home-hero-actions,
+  .home-conclusion-actions,
+  .gallery-template-actions,
+  .project-card-actions {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .home-navbar nav,
+  .gallery-navbar nav,
+  .projects-page .nav-links {
+    column-gap: 14px;
+  }
+
+  .gallery-modal {
+    max-height: 90dvh;
+  }
+
+  .gallery-modal-right {
+    padding-bottom: 12px;
+  }
+
+  .project-card-details h3 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ========================================
+   TOUCHSCREEN INTERACTIONS
+======================================== */
+
+@media (hover: none) {
+  .home-primary-button:hover,
+  .home-outline-button:hover,
+  .gallery-template-card:hover,
+  .project-card:hover,
+  .projects-create-button:hover,
+  .editor-preview-launch:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
