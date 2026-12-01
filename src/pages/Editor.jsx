@@ -226,7 +226,7 @@ function PortfolioContactDialog({ variant, creatorName, creatorEmail, accent, on
       >
         <div className="portfolio-contact-header">
           <div>
-            <p className="portfolio-contact-kicker">A note for {creatorName}</p>
+            <p className="portfolio-contact-kicker">Leave a note for {creatorName}</p>
             <h2 id="portfolio-contact-title">Let’s get in touch.</h2>
           </div>
           <button
@@ -891,11 +891,10 @@ function CreativeZineEditor({
               </div>
               <div className="zine-hero-art" aria-hidden="true">
                 <span className="zine-art-sun" />
-                <span className="zine-art-cutout">MAKE<br />STUFF</span>
+                <span className="zine-art-cutout">JUST MAKE<br />IT</span>
                 <span className="zine-art-caption">Ideas take shape<br />when you let them.</span>
-                <span className="zine-art-stamp">OPEN<br />EDITION</span>
               </div>
-              <span className="zine-hero-index">A collection of curious things / 2026</span>
+              <span className="zine-hero-index">A collection of artistic things / 2026</span>
             </section>
 
             <section id="zine-work" className="zine-site-work">
