@@ -196,6 +196,96 @@ function getSavedSettings(parsed, templateName) {
   };
 }
 
+function PortfolioContactDialog({ variant, creatorName, creatorEmail, accent, onClose }) {
+  const [senderName, setSenderName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${senderName}`);
+    const body = encodeURIComponent(
+      `Name: ${senderName}\nEmail: ${senderEmail}\n\n${message}`,
+    );
+    window.location.href = `mailto:${creatorEmail}?subject=${subject}&body=${body}`;
+  }
+
+  return (
+    <div
+      className="portfolio-contact-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className={`portfolio-contact-dialog portfolio-contact-dialog-${variant}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="portfolio-contact-title"
+        style={{ "--contact-accent": accent }}
+      >
+        <div className="portfolio-contact-header">
+          <div>
+            <p className="portfolio-contact-kicker">A note for {creatorName}</p>
+            <h2 id="portfolio-contact-title">Let’s get in touch.</h2>
+          </div>
+          <button
+            type="button"
+            className="portfolio-contact-close"
+            onClick={onClose}
+            aria-label="Close contact form"
+          >
+            ×
+          </button>
+        </div>
+        <p className="portfolio-contact-recipient">
+          Your message will be addressed to <strong>{creatorEmail}</strong>.
+        </p>
+        <form className="portfolio-contact-form" onSubmit={handleSubmit}>
+          <label className="portfolio-contact-field">
+            Your name
+            <input
+              autoComplete="name"
+              autoFocus
+              maxLength={100}
+              required
+              value={senderName}
+              onChange={(event) => setSenderName(event.target.value)}
+            />
+          </label>
+          <label className="portfolio-contact-field">
+            Your email
+            <input
+              autoComplete="email"
+              type="email"
+              maxLength={254}
+              required
+              value={senderEmail}
+              onChange={(event) => setSenderEmail(event.target.value)}
+            />
+          </label>
+          <label className="portfolio-contact-field">
+            Message
+            <textarea
+              rows={5}
+              maxLength={2000}
+              required
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+            />
+          </label>
+          <button className="portfolio-contact-submit" type="submit">
+            Continue to email app ↗
+          </button>
+          <p className="portfolio-contact-note">
+            Your email app will open with this message ready to review and send.
+          </p>
+        </form>
+      </section>
+    </div>
+  );
+}
+
 function MinimalStudioEditor({
   settings,
   updateSetting,
@@ -206,6 +296,7 @@ function MinimalStudioEditor({
   const firstLetter = settings.name.trim().charAt(0).toUpperCase() || "A";
   const logoMark = settings.logo.trim() || firstLetter;
   const [expandedProject, setExpandedProject] = useState(null);
+  const [contactOpen, setContactOpen] = useState(false);
   const activeProject =
     expandedProject === null ? null : settings.projects[expandedProject];
 
@@ -215,7 +306,7 @@ function MinimalStudioEditor({
         <div>
           <p className="minimal-workspace-kicker">Minimal Studio / Editor</p>
           <h1 id="editor-title">
-            Shape your <em>studio.</em>
+            Shape your <em>portfolio.</em>
           </h1>
         </div>
         <div className="minimal-workspace-actions">
@@ -402,7 +493,14 @@ function MinimalStudioEditor({
             <div>
               <a href="#minimal-work">Work</a>
               <a href="#minimal-about">About</a>
-              <a href={`mailto:${settings.email}`}>Contact</a>
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={contactOpen}
+              >
+                Contact
+              </button>
             </div>
           </nav>
           <main>
@@ -556,6 +654,407 @@ function MinimalStudioEditor({
           </section>
         </div>
       )}
+      {contactOpen && (
+        <PortfolioContactDialog
+          variant="minimal"
+          creatorName={settings.name}
+          creatorEmail={settings.email}
+          accent={settings.accent}
+          onClose={() => setContactOpen(false)}
+        />
+      )}
+    </section>
+  );
+}
+
+function CreativeZineEditor({
+  settings,
+  updateSetting,
+  updateProject,
+  resetSettings,
+  storageError,
+}) {
+  const firstLetter = settings.name.trim().charAt(0).toUpperCase() || "A";
+  const logoMark = settings.logo.trim() || firstLetter;
+  const [expandedProject, setExpandedProject] = useState(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const activeProject =
+    expandedProject === null ? null : settings.projects[expandedProject];
+
+  return (
+    <section className="zine-workspace" aria-labelledby="editor-title">
+      <header className="zine-workspace-header">
+        <div>
+          <p className="zine-workspace-kicker">Creative Zine / Editor</p>
+          <h1 id="editor-title">
+            Showcase your <em>creativity.</em>
+          </h1>
+        </div>
+        <div className="zine-workspace-actions">
+          <Link className="zine-text-link" to="/your-projects">
+            Your Projects
+          </Link>
+          <Link className="zine-save-button" to="/homepage">
+            Done editing
+          </Link>
+        </div>
+      </header>
+
+      <div className="zine-workspace-grid">
+        <form
+          className="zine-controls"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <div className="zine-controls-heading">
+            <span className="zine-control-number">01</span>
+            <div>
+              <h2>The byline</h2>
+              <p>Introduce the mind behind the work.</p>
+            </div>
+          </div>
+          <label className="zine-field">
+            Name
+            <input
+              name="name"
+              value={settings.name}
+              onChange={updateSetting}
+              maxLength={60}
+            />
+          </label>
+          <label className="zine-field">
+            Logo mark
+            <input
+              name="logo"
+              value={settings.logo}
+              onChange={updateSetting}
+              aria-describedby="zine-logo-help"
+            />
+            <span id="zine-logo-help" className="zine-field-help">
+              A name, monogram, or mark for your masthead.
+            </span>
+          </label>
+          <label className="zine-field">
+            Role
+            <input
+              name="role"
+              value={settings.role}
+              onChange={updateSetting}
+              maxLength={80}
+            />
+          </label>
+          <label className="zine-field">
+            Cover line
+            <textarea
+              name="headline"
+              value={settings.headline}
+              onChange={updateSetting}
+              rows={3}
+              maxLength={180}
+            />
+          </label>
+
+          <div className="zine-controls-heading">
+            <span className="zine-control-number">02</span>
+            <div>
+              <h2>Inside this issue</h2>
+              <p>Pick the projects that deserve the spotlight.</p>
+            </div>
+          </div>
+          {settings.projects.map((project, index) => (
+            <div className="zine-project-control" key={index}>
+              <span>0{index + 1}</span>
+              <strong>{project.title}</strong>
+              <button
+                type="button"
+                onClick={() => setExpandedProject(index)}
+                aria-label={`Edit ${project.title}`}
+              >
+                Edit ↗
+              </button>
+            </div>
+          ))}
+
+          <div className="zine-controls-heading">
+            <span className="zine-control-number">03</span>
+            <div>
+              <h2>Notes & contact</h2>
+              <p>Leave readers with a little more to discover.</p>
+            </div>
+          </div>
+          <label className="zine-field">
+            About
+            <textarea
+              name="about"
+              value={settings.about}
+              onChange={updateSetting}
+              rows={4}
+              maxLength={240}
+            />
+          </label>
+          <label className="zine-field">
+            Location
+            <input
+              name="location"
+              value={settings.location}
+              onChange={updateSetting}
+              maxLength={80}
+            />
+          </label>
+          <label className="zine-field">
+            Email
+            <input
+              name="email"
+              type="email"
+              value={settings.email}
+              onChange={updateSetting}
+              maxLength={100}
+            />
+          </label>
+
+          <div className="zine-controls-heading">
+            <span className="zine-control-number">04</span>
+            <div>
+              <h2>Ink & paper</h2>
+              <p>Set the palette for your next edition.</p>
+            </div>
+          </div>
+          <div className="zine-style-controls">
+            <label className="zine-color-field">
+              Accent ink
+              <input
+                name="accent"
+                type="color"
+                value={settings.accent}
+                onChange={updateSetting}
+              />
+            </label>
+            <label className="zine-color-field">
+              Paper
+              <input
+                name="background"
+                type="color"
+                value={settings.background}
+                onChange={updateSetting}
+              />
+            </label>
+          </div>
+          <button className="zine-reset" type="button" onClick={resetSettings}>
+            Reset to template defaults
+          </button>
+          {storageError && (
+            <p className="storage-error" role="alert">
+              {storageError}
+            </p>
+          )}
+        </form>
+
+        <section
+          className="zine-site-canvas"
+          aria-label="Creative Zine portfolio preview"
+          style={{
+            "--zine-accent": settings.accent,
+            "--zine-paper": settings.background,
+            "--zine-ink": settings.fontColor,
+            "--zine-font": settings.font,
+          }}
+        >
+          <nav className="zine-site-nav">
+            <a href="#zine-home" className="zine-site-logo">
+              {logoMark}<span>.</span>
+            </a>
+            <span className="zine-site-edition">Independent creative / Vol. 01</span>
+            <div>
+              <a href="#zine-work">Work</a>
+              <a href="#zine-about">About</a>
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={contactOpen}
+              >
+                Say hello ↗
+              </button>
+            </div>
+          </nav>
+          <main>
+            <section id="zine-home" className="zine-site-hero">
+              <div className="zine-hero-copy">
+                <p className="zine-site-label">{settings.role}</p>
+                <h2>
+                  {settings.name || "Your name"}
+                  <span>in progress.</span>
+                </h2>
+                <p className="zine-site-intro">{settings.headline}</p>
+                <a className="zine-site-arrow" href="#zine-work">
+                  Flip through <span>↓</span>
+                </a>
+              </div>
+              <div className="zine-hero-art" aria-hidden="true">
+                <span className="zine-art-sun" />
+                <span className="zine-art-cutout">MAKE<br />STUFF</span>
+                <span className="zine-art-caption">Ideas take shape<br />when you let them.</span>
+                <span className="zine-art-stamp">OPEN<br />EDITION</span>
+              </div>
+              <span className="zine-hero-index">A collection of curious things / 2026</span>
+            </section>
+
+            <section id="zine-work" className="zine-site-work">
+              <div className="zine-site-section-title">
+                <span>01 — The work</span>
+                <span>Selected projects / Issue 001</span>
+              </div>
+              <div className="zine-site-projects">
+                {settings.projects.map((project, index) => (
+                  <article
+                    className={`zine-site-project zine-project-${index + 1}`}
+                    key={`${project.title}-${index}`}
+                  >
+                    <div
+                      className="zine-site-project-art"
+                      style={{ backgroundColor: project.color }}
+                    >
+                      <span className="zine-project-number">
+                        NO. 0{index + 1}
+                      </span>
+                      <span className="zine-project-art-mark" aria-hidden="true">
+                        {index === 0 ? "✳" : index === 1 ? "◒" : "✦"}
+                      </span>
+                      <button
+                        type="button"
+                        className="zine-project-open"
+                        onClick={() => setExpandedProject(index)}
+                        aria-label={`Edit ${project.title}`}
+                      >
+                        ↗
+                      </button>
+                    </div>
+                    <div className="zine-site-project-meta">
+                      <span>{project.type}</span>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="zine-about" className="zine-site-about">
+              <span className="zine-about-index">02 / The maker</span>
+              <p>{settings.about}</p>
+              <div className="zine-site-contact-row">
+                <span>{settings.location}</span>
+                <a href={`mailto:${settings.email}`}>{settings.email} ↗</a>
+              </div>
+            </section>
+          </main>
+          <footer className="zine-site-footer">
+            <span>© 2026 {settings.name}</span>
+            <span>Made by hand, shared with the world.</span>
+          </footer>
+        </section>
+      </div>
+
+      {activeProject && (
+        <div className="zine-project-editor-overlay">
+          <section
+            className="zine-project-editor-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="zine-project-editor-title"
+          >
+            <div className="zine-project-dialog-header">
+              <div>
+                <p className="zine-workspace-kicker">
+                  Project {String(expandedProject + 1).padStart(2, "0")}
+                </p>
+                <h2 id="zine-project-editor-title">Edit this feature</h2>
+              </div>
+              <button
+                type="button"
+                className="zine-project-close"
+                onClick={() => setExpandedProject(null)}
+                aria-label="Close project editor"
+              >
+                ×
+              </button>
+            </div>
+            <p className="zine-project-description">
+              Add the details readers should see when they open this story.
+            </p>
+            <div className="zine-project-fields">
+              <label className="zine-field">
+                Project title
+                <input
+                  value={activeProject.title}
+                  onChange={(event) =>
+                    updateProject(expandedProject, "title", event.target.value)
+                  }
+                />
+              </label>
+              <label className="zine-field">
+                Category / year
+                <input
+                  value={activeProject.type}
+                  onChange={(event) =>
+                    updateProject(expandedProject, "type", event.target.value)
+                  }
+                />
+              </label>
+              <label className="zine-field">
+                Description
+                <textarea
+                  value={activeProject.description}
+                  onChange={(event) =>
+                    updateProject(
+                      expandedProject,
+                      "description",
+                      event.target.value,
+                    )
+                  }
+                  rows={5}
+                />
+              </label>
+              <label className="zine-field">
+                Project link
+                <input
+                  type="url"
+                  value={activeProject.link}
+                  onChange={(event) =>
+                    updateProject(expandedProject, "link", event.target.value)
+                  }
+                  placeholder="https://"
+                />
+              </label>
+              <label className="zine-project-color">
+                Project color
+                <input
+                  type="color"
+                  value={activeProject.color}
+                  onChange={(event) =>
+                    updateProject(expandedProject, "color", event.target.value)
+                  }
+                />
+              </label>
+            </div>
+            <button
+              type="button"
+              className="zine-project-done"
+              onClick={() => setExpandedProject(null)}
+            >
+              Save feature
+            </button>
+          </section>
+        </div>
+      )}
+      {contactOpen && (
+        <PortfolioContactDialog
+          variant="zine"
+          creatorName={settings.name}
+          creatorEmail={settings.email}
+          accent={settings.accent}
+          onClose={() => setContactOpen(false)}
+        />
+      )}
     </section>
   );
 }
@@ -640,6 +1139,7 @@ function Editor() {
 
   // Determine which template is currently selected for conditional rendering
   const isMinimalStudio = settings.template === "Minimal Studio";
+  const isCreativeZine = settings.template === "Creative Zine";
   const previewStyle = getTemplateStyle(settings.template);
 
   function updateProject(index, field, value) {
@@ -653,6 +1153,20 @@ function Editor() {
     return (
       <section className="editor-page minimal-studio-editor-page">
         <MinimalStudioEditor
+          settings={settings}
+          updateSetting={updateSetting}
+          updateProject={updateProject}
+          resetSettings={resetSettings}
+          storageError={storageError}
+        />
+      </section>
+    );
+  }
+
+  if (isCreativeZine) {
+    return (
+      <section className="editor-page creative-zine-editor-page">
+        <CreativeZineEditor
           settings={settings}
           updateSetting={updateSetting}
           updateProject={updateProject}
