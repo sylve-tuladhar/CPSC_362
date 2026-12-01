@@ -17,6 +17,7 @@ import ProtectedRoute from "./pages/ProtectedRoute";
 
 import "./App.css";
 import "./interactions.css";
+import "./FinalFixes.css";
 
 function App() {
   return (

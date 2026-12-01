@@ -1,0 +1,315 @@
+
+/* ========================================
+   UNIVERSAL TEMPLATE CORRECTIONS
+   Applies to all six portfolio templates
+======================================== */
+
+
+/* ========================================
+   1. EDITOR PANEL CONTRAST
+======================================== */
+
+.customization-panel {
+  --text: #f5f5f5;
+  --text-h: #f5f5f5;
+  --muted: #c9ced3;
+
+  background-color: #2d3136;
+  color: #f5f5f5;
+}
+
+/* Section headings */
+
+.customization-panel h1,
+.customization-panel h2,
+.customization-panel h3,
+.customization-panel h4 {
+  color: #ffffff !important;
+}
+
+/* All form labels */
+
+.customization-panel label,
+.customization-panel label span,
+.customization-panel .customization-field,
+.customization-panel .customization-field span,
+.customization-panel .customization-field label,
+.customization-panel .customization-field strong {
+  color: #f5f5f5 !important;
+}
+
+/* Supporting information */
+
+.customization-panel p,
+.customization-panel small {
+  color: #d5d9dd !important;
+}
+
+/* Text fields */
+
+.customization-panel input:not([type="color"]),
+.customization-panel textarea,
+.customization-panel select {
+  background-color: #3a3f45 !important;
+  color: #ffffff !important;
+  border: 1px solid #aeb5bc;
+  box-sizing: border-box;
+}
+
+/* Placeholder text */
+
+.customization-panel input::placeholder,
+.customization-panel textarea::placeholder {
+  color: #b6bbc1 !important;
+}
+
+/* Dropdown options */
+
+.customization-panel select option {
+  background-color: #3a3f45;
+  color: #ffffff;
+}
+
+/* Input focus */
+
+.customization-panel input:focus,
+.customization-panel textarea:focus,
+.customization-panel select:focus {
+  border-color: #b7a6ff;
+  box-shadow: 0 0 0 3px rgba(183, 166, 255, 0.15);
+}
+
+
+/* ========================================
+   2. ALL PORTFOLIO TEMPLATE CANVASES
+======================================== */
+
+/* Remove decorative rotation from actual
+   portfolio websites, not gallery thumbnails */
+
+.portfolio-preview[class*="preview-style-"],
+.editor-preview-wrapper .portfolio-preview,
+.preview-page .portfolio-preview,
+.minimal-site-canvas {
+  transform: none !important;
+  rotate: none !important;
+  skew: none;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Keep portfolio content straight */
+
+.portfolio-preview[class*="preview-style-"]
+.preview-content,
+
+.portfolio-preview[class*="preview-style-"]
+.preview-topline,
+
+.portfolio-preview[class*="preview-style-"]
+.preview-projects,
+
+.portfolio-preview[class*="preview-style-"]
+.preview-project,
+
+.portfolio-preview[class*="preview-style-"]
+.preview-content h1,
+
+.portfolio-preview[class*="preview-style-"]
+.preview-content h2,
+
+.portfolio-preview[class*="preview-style-"]
+.preview-content p {
+  transform: none !important;
+  rotate: none !important;
+}
+
+
+/* ========================================
+   3. FULL-SCREEN PREVIEW ALIGNMENT
+======================================== */
+
+.editor-preview-wrapper .portfolio-preview,
+.preview-page .portfolio-preview,
+.editor-preview-wrapper .minimal-site-canvas,
+.preview-page .minimal-site-canvas {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  transform: none !important;
+  rotate: none !important;
+
+  box-sizing: border-box;
+}
+
+/* Prevent the preview canvas from shifting
+   outside the browser frame */
+
+.editor-preview-wrapper,
+.preview-page {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   4. CONSISTENT CONTENT SPACING
+======================================== */
+
+.portfolio-preview[class*="preview-style-"]
+.preview-content {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+
+  padding-left: clamp(24px, 4vw, 56px);
+  padding-right: clamp(24px, 4vw, 56px);
+}
+
+/* Project spacing */
+
+.portfolio-preview[class*="preview-style-"]
+.preview-projects {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  gap: 12px;
+}
+
+.portfolio-preview[class*="preview-style-"]
+.preview-project {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   5. TEXT WRAPPING
+======================================== */
+
+.portfolio-preview[class*="preview-style-"] h1,
+.portfolio-preview[class*="preview-style-"] h2,
+.minimal-site-canvas h1,
+.minimal-site-canvas h2 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.portfolio-preview[class*="preview-style-"] p,
+.minimal-site-canvas p {
+  overflow-wrap: break-word;
+}
+
+
+/* ========================================
+   6. HOMEPAGE PREVIEW SPACING
+======================================== */
+
+.homepage .portfolio-preview {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.homepage .portfolio-preview .preview-content {
+  box-sizing: border-box;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.homepage .preview-projects {
+  gap: 16px;
+  min-width: 0;
+}
+
+.homepage .preview-project {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   7. GALLERY HEADING ALIGNMENT
+======================================== */
+
+.template-gallery-page .gallery-main > .gallery-eyebrow {
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.template-gallery-page .gallery-main > h1 {
+  width: 100%;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.template-gallery-page .gallery-main > .gallery-description {
+  width: 100%;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   8. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .portfolio-preview[class*="preview-style-"]
+  .preview-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .portfolio-preview[class*="preview-style-"]
+  .preview-projects {
+    gap: 10px;
+  }
+
+  .homepage .portfolio-preview .preview-content {
+    padding: 20px;
+  }
+
+  .homepage .preview-projects {
+    gap: 10px;
+  }
+
+  .customization-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .customization-panel input:not([type="color"]),
+  .customization-panel textarea,
+  .customization-panel select {
+    max-width: 100%;
+  }
+
+}
+
+
+/* ========================================
+   9. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portfolio-preview[class*="preview-style-"],
+  .minimal-site-canvas,
+  .customization-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
