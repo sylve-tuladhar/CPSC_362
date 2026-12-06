@@ -487,7 +487,7 @@
   display: grid;
   place-items: center;
   min-height: 160px;
-  background: linear-gradient(135deg, #d7e0cf, #eab6a7);
+  background: #9caf88;
   overflow: hidden;
 }
 
@@ -531,8 +531,22 @@
   font-weight: 400;
 }
 
+.gallery-preview-minimal .gallery-demo-hero-art {
+  background: #9caf88;
+}
+
 .gallery-preview-zine .gallery-demo-site {
   background: #fff0e8;
+  border: 4px solid #18314f;
+}
+
+.gallery-preview-zine .gallery-demo-nav {
+  border-bottom: 3px solid #18314f;
+  padding-bottom: 8px;
+}
+
+.gallery-preview-zine .gallery-demo-hero {
+  grid-template-columns: 1.15fr 0.85fr;
 }
 
 .gallery-preview-zine .gallery-demo-hero h2 {
@@ -542,16 +556,45 @@
 }
 
 .gallery-preview-zine .gallery-demo-hero-art {
-  background: linear-gradient(135deg, #e07a5f, #18314f);
+  background: #e07a5f;
+}
+
+.gallery-preview-clean .gallery-demo-site {
+  background: #f8faf6;
+  border: 1px solid #d2dbd1;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+.gallery-preview-clean .gallery-demo-hero {
+  grid-template-columns: 1fr 0.65fr;
 }
 
 .gallery-preview-clean .gallery-demo-hero h2 {
-  font-weight: 500;
+  color: #192a56;
+  font-weight: 700;
+}
+
+.gallery-preview-clean .gallery-demo-hero-art {
+  background: #b5836b;
+}
+
+.gallery-preview-clean .gallery-demo-projects {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .gallery-preview-visual .gallery-demo-site {
+  position: relative;
   background: #1e596c;
   color: white;
+}
+
+.gallery-preview-visual .gallery-demo-hero-art {
+  background: #e78c73;
+}
+
+.gallery-preview-visual .gallery-demo-hero {
+  grid-template-columns: 68% 32%;
 }
 
 .gallery-preview-visual .gallery-demo-hero h2 {
@@ -565,6 +608,23 @@
   color: #183153;
 }
 
+.gallery-preview-bold .gallery-demo-hero-art {
+  background: #183153;
+}
+
+.gallery-preview-bold .gallery-demo-hero {
+  grid-template-columns: 1fr;
+}
+
+.gallery-preview-bold .gallery-demo-hero-art {
+  position: absolute;
+  right: 22px;
+  bottom: 145px;
+  width: 30%;
+  min-height: 120px;
+  opacity: 0.75;
+}
+
 .gallery-preview-bold .gallery-demo-hero h2 {
   font-size: clamp(30px, 4vw, 52px);
   font-weight: 900;
@@ -572,12 +632,36 @@
 }
 
 .gallery-preview-grid .gallery-demo-site {
+  display: grid;
+
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
   background: #f4f2ff;
+}
+
+.gallery-preview-grid .gallery-demo-nav {
+  grid-column: 1 / -1;
+}
+
+.gallery-preview-grid .gallery-demo-hero {
+  grid-column: 2;
+  grid-template-columns: 1fr 0.8fr;
+}
+
+.gallery-preview-grid .gallery-demo-projects {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
 }
 
 .gallery-preview-grid .gallery-demo-hero h2 {
   font-family: Georgia, serif;
   font-weight: 400;
+}
+
+.gallery-preview-grid .gallery-demo-hero-art {
+  background: #63818a;
 }
 
 /* MODAL CONTROLS */

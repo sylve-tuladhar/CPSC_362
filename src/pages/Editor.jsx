@@ -13,6 +13,7 @@ const DEFAULT_SETTINGS = {
   background: "#ffffff",
   fontColor: "#24212b",
   font: "Arial, sans-serif",
+  palette: ["#6d28d9", "#24212b", "#ffffff", "#c4c1b3"],
 };
 
 const TEMPLATE_STYLE_BY_NAME = {
@@ -35,39 +36,59 @@ const TEMPLATE_DEFAULTS = {
   "Minimal Studio": {
     ...DEFAULT_SETTINGS,
     template: "Minimal Studio",
+    headline: "Design Create Capture",
     accent: "#9caf88",
     background: "#eae8e3",
+    fontColor: "#26302a",
+    palette: ["#9caf88", "#e89b86", "#1b3159", "#c4c1b3"],
     font: "Georgia, serif",
   },
   "Creative Zine": {
     ...DEFAULT_SETTINGS,
     template: "Creative Zine",
+    headline: "GOOD IDEAS TAKE SHAPE",
     accent: "#18314f",
-    background: "#f6dcd4",
+    background: "#18314f",
+    fontColor: "#f6dcd4",
+    palette: ["#18314f", "#e07a5f", "#6193b0", "#315b45"],
   },
   "Clean Portfolio": {
     ...DEFAULT_SETTINGS,
     template: "Clean Portfolio",
+    headline: "Selected Work",
     accent: "#e9d8a6",
-    background: "#e6eae4",
+    background: "#f8faf6",
+    fontColor: "#192a56",
+    font: "Arial, sans-serif",
+    palette: ["#e9d8a6", "#b5836b", "#192a56", "#c9c5b5"],
   },
   "Visual Story": {
     ...DEFAULT_SETTINGS,
     template: "Visual Story",
-    accent: "#1e596c",
-    background: "#f7ded5",
+    headline: "Visual Stories",
+    accent: "#e78c73",
+    background: "#1e596c",
+    fontColor: "#ffffff",
+    palette: ["#1e596c", "#e78c73", "#5b80a5", "#424d49"],
+    font: "Georgia, serif",
   },
   "Bold Type": {
     ...DEFAULT_SETTINGS,
     template: "Bold Type",
+    headline: "DESIGN FOR A BRIGHTER TOMORROW",
     accent: "#183153",
-    background: "#ede4dd",
+    background: "#e8795b",
+    fontColor: "#183153",
+    palette: ["#183153", "#e8795b", "#a5c9bd", "#314c44"],
   },
   "Soft Grid": {
     ...DEFAULT_SETTINGS,
     template: "Soft Grid",
+    headline: "Simple Ideas Last Longer",
     accent: "#63818a",
     background: "#e2e5ff",
+    fontColor: "#24345a",
+    palette: ["#63818a", "#f0b79e", "#24345a", "#191919"],
   },
   Portfolio: DEFAULT_SETTINGS,
 };
@@ -128,6 +149,7 @@ function getSavedSettings(parsed, templateName) {
     font: FONT_OPTIONS.some((option) => option.value === parsed.font)
       ? parsed.font
       : templateDefaults.font,
+    palette: templateDefaults.palette,
   };
 }
 
@@ -210,6 +232,14 @@ function Editor() {
 
   const isMinimalStudio = settings.template === "Minimal Studio";
   const previewStyle = getTemplateStyle(settings.template);
+  const templateEyebrow = {
+    minimal: "DESIGNER & DEVELOPER",
+    zine: "CREATIVE PORTFOLIO / 2026",
+    clean: "SELECTED WORK / 2026",
+    visual: "VISUAL STORIES / 2026",
+    bold: "INDEPENDENT CREATIVE",
+    grid: "DESIGN & DIRECTION",
+  }[previewStyle];
 
   return (
     <section
@@ -337,6 +367,10 @@ function Editor() {
               "--preview-background": settings.background,
               "--preview-text": settings.fontColor,
               "--preview-font": settings.font,
+              "--palette-1": settings.palette?.[0],
+              "--palette-2": settings.palette?.[1],
+              "--palette-3": settings.palette?.[2],
+              "--palette-4": settings.palette?.[3],
             }}
           >
             <div className="preview-topline">
@@ -344,12 +378,12 @@ function Editor() {
                 {settings.name.trim().charAt(0).toUpperCase() || "A"}
               </span>
               <span>
-                {isMinimalStudio ? "SELECTED WORK / 2026" : "PORTFOLIO"}
+                {isMinimalStudio ? "SELECTED WORK / 2026" : templateEyebrow}
               </span>
             </div>
             <div className="preview-content">
               <p className="preview-label">
-                {isMinimalStudio ? "DESIGNER & DEVELOPER" : "HELLO, I'M"}
+                {templateEyebrow}
               </p>
               <h2>{settings.name || "Your name"}</h2>
               <p className="preview-headline">
@@ -358,10 +392,16 @@ function Editor() {
               </p>
               {isMinimalStudio && (
                 <div className="minimal-project-grid" aria-label="Selected projects">
-                  <div className="minimal-project minimal-project-one">
+                  <div
+                    className="minimal-project minimal-project-one"
+                    style={{ backgroundColor: settings.palette?.[1] || settings.accent }}
+                  >
                     01 / Brand system
                   </div>
-                  <div className="minimal-project minimal-project-two">
+                  <div
+                    className="minimal-project minimal-project-two"
+                    style={{ backgroundColor: settings.palette?.[2] || settings.background }}
+                  >
                     02 / Digital product
                   </div>
                 </div>
@@ -372,9 +412,18 @@ function Editor() {
             </div>
             {!isMinimalStudio && (
               <div className="preview-projects" aria-hidden="true">
-                <span className="preview-project preview-project-one" />
-                <span className="preview-project preview-project-two" />
-                <span className="preview-project preview-project-three" />
+                <span
+                  className="preview-project preview-project-one"
+                  style={{ backgroundColor: settings.palette?.[0] || settings.accent }}
+                />
+                <span
+                  className="preview-project preview-project-two"
+                  style={{ backgroundColor: settings.palette?.[1] || settings.background }}
+                />
+                <span
+                  className="preview-project preview-project-three"
+                  style={{ backgroundColor: settings.palette?.[2] || settings.accent }}
+                />
               </div>
             )}
             <p className="preview-caption">Live preview</p>
