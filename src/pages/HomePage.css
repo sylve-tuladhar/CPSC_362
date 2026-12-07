@@ -468,7 +468,7 @@ footer {
 .template-bold .template-preview-mini {
   background: #18314f;
   color: #fff;
-  transform: rotate(-3deg);
+  transform: none;
 }
 
 .template-bold .template-preview-content h3 {

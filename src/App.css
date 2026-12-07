@@ -415,18 +415,11 @@
 .preview-project {
   min-width: 0;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--preview-accent) 72%, white);
 }
 
-.preview-project-two {
-  background: color-mix(in srgb, var(--preview-accent) 35%, var(--preview-background));
-}
-
+.preview-project-two,
 .preview-project-three {
-  background: color-mix(in srgb, var(--preview-accent) 18%, var(--preview-background));
-}
-
-.preview-style-minimal .preview-content {
+  background: inherit;
   align-items: center;
   text-align: center;
 }
@@ -465,6 +458,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(100px, 0.8fr);
   grid-template-rows: auto 1fr;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
 }
 
 .preview-style-clean .preview-topline {
@@ -477,6 +472,13 @@
   width: auto;
   margin: 0 0 42px 32px;
   padding: 32px 16px 0 0;
+  container-type: inline-size;
+}
+
+.preview-style-clean .preview-content h2 {
+  font-size: clamp(20px, 12cqi, 38px);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .preview-style-clean .preview-projects {
@@ -492,6 +494,10 @@
   width: calc(68% - 24px);
   margin: 0 auto 0 24px;
   padding: 40px 0 56px;
+}
+
+.preview-style-visual .preview-content h2 {
+  font-style: italic;
 }
 
 .preview-style-visual .preview-projects {
@@ -559,6 +565,64 @@
   grid-template-rows: repeat(3, 1fr);
   height: auto;
   margin: 24px 0 54px 18px;
+}
+
+.minimal-studio-preview {
+  color: var(--preview-text);
+  border-color: var(--palette-1);
+}
+
+.minimal-studio-preview .preview-topline {
+  color: var(--preview-text);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.minimal-studio-preview .preview-mark {
+  border-radius: 0;
+  color: var(--preview-background);
+  background: var(--palette-1);
+  font-family: Georgia, serif;
+}
+
+.minimal-studio-preview .preview-content {
+  width: min(100% - 48px, 480px);
+}
+
+.minimal-studio-preview .preview-content h2 {
+  max-width: 100%;
+  margin-top: 14px;
+  color: var(--preview-text);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+}
+
+.minimal-studio-preview .preview-headline {
+  max-width: 390px;
+  color: var(--preview-text);
+}
+
+.minimal-project-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 10px;
+  margin: 28px 0 4px;
+}
+
+.minimal-project {
+  display: flex;
+  min-height: 76px;
+  align-items: flex-end;
+  padding: 10px;
+  color: #26302a;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.minimal-project-one,
+.minimal-project-two {
+  background: var(--palette-2);
 }
 
 @media (max-width: 760px) {

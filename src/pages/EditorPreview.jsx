@@ -112,7 +112,9 @@ function createPreviewDocument(canvas) {
           }
 
           body > .portfolio-preview,
-          body > .minimal-site-canvas {
+          body > .minimal-site-canvas,
+          body > .zine-site-canvas,
+          body > .showcase-site-canvas {
             width: 100% !important;
             max-width: none !important;
             min-height: 100vh !important;
@@ -209,7 +211,7 @@ function EditorPreview() {
 
   function openPreview() {
     const canvas = editorRef.current?.querySelector(
-      ".minimal-site-canvas, .portfolio-preview"
+      ".minimal-site-canvas, .zine-site-canvas, .showcase-site-canvas, .portfolio-preview"
     );
 
     if (!canvas) {
