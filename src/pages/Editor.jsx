@@ -1080,6 +1080,475 @@ function CreativeZineEditor({
   );
 }
 
+const SHOWCASE_EDITOR_COPY = {
+  clean: {
+    kicker: "Clean Portfolio / Editor",
+    title: "Present your work with clarity.",
+    intro: "Build a polished home for the work you want people to remember.",
+    projects: "Selected work",
+    projectsIntro: "Add context to the projects you are proud of.",
+    about: "A little about you",
+    aboutIntro: "Help visitors understand how you work.",
+    style: "Visual direction",
+    styleIntro: "Fine-tune the colors and typography.",
+    heroLabel: "Selected work / 2026",
+    artLabel: "DESIGN / 01",
+  },
+  visual: {
+    kicker: "Visual Story / Editor",
+    title: "Let the visuals tell your story.",
+    intro: "Shape an image-led portfolio with a little room for the story behind it.",
+    projects: "Visual stories",
+    projectsIntro: "Choose the projects that best show your point of view.",
+    about: "Behind the work",
+    aboutIntro: "Add the notes and contact details that complete your story.",
+    style: "Color & type",
+    styleIntro: "Set the tone for your visual world.",
+    heroLabel: "A collection of visual work",
+    artLabel: "STORY / 01",
+  },
+  bold: {
+    kicker: "Bold Type / Editor",
+    title: "Make a statement with your work.",
+    intro: "Lead with a confident introduction and let every project make an impact.",
+    projects: "Big ideas",
+    projectsIntro: "Give each project a strong title and a clear point of view.",
+    about: "The person behind it",
+    aboutIntro: "Share a little context and a way to get in touch.",
+    style: "Color & type",
+    styleIntro: "Turn up the contrast to make the page your own.",
+    heroLabel: "Independent creative / 2026",
+    artLabel: "MAKE / 01",
+  },
+  grid: {
+    kicker: "Soft Grid / Editor",
+    title: "Bring your ideas into focus.",
+    intro: "Arrange your projects in a calm, considered portfolio grid.",
+    projects: "Selected projects",
+    projectsIntro: "Add details to the work visitors should see first.",
+    about: "About the creator",
+    aboutIntro: "Introduce yourself and make it easy to connect.",
+    style: "Grid style",
+    styleIntro: "Choose the colors and type that suit your work.",
+    heroLabel: "Design & direction",
+    artLabel: "PROJECT / 01",
+  },
+};
+
+function ShowcasePortfolioCanvas({
+  variant,
+  settings,
+  copy,
+  onContact,
+  onEditProject,
+}) {
+  const firstLetter = settings.name.trim().charAt(0).toUpperCase() || "A";
+  const logoMark = settings.logo.trim() || firstLetter;
+
+  return (
+    <section
+      className={`showcase-site-canvas showcase-site-canvas-${variant}`}
+      aria-label={`${settings.template} portfolio preview`}
+      style={{
+        "--showcase-accent": settings.accent,
+        "--showcase-background": settings.background,
+        "--showcase-text": settings.fontColor,
+        "--showcase-font": settings.font,
+      }}
+    >
+      <nav className="showcase-site-nav">
+        <a href="#showcase-home" className="showcase-site-logo">
+          {logoMark}<span>.</span>
+        </a>
+        <div>
+          <a href="#showcase-work">Work</a>
+          <a href="#showcase-about">About</a>
+          <button type="button" onClick={onContact}>Contact ↗</button>
+        </div>
+      </nav>
+
+      <main>
+        <header id="showcase-home" className="showcase-site-hero">
+          <div className="showcase-hero-copy">
+            <p className="showcase-site-label">{settings.role}</p>
+            <h2>{settings.name || "Your name"}</h2>
+            <p className="showcase-site-intro">{settings.headline}</p>
+            <a className="showcase-site-link" href="#showcase-work">
+              Explore the work <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div className="showcase-hero-art" aria-hidden="true">
+            <span className="showcase-hero-art-mark">{logoMark}</span>
+            <span className="showcase-hero-art-label">{copy.artLabel}</span>
+          </div>
+          <span className="showcase-hero-index">{copy.heroLabel}</span>
+        </header>
+
+        <section id="showcase-work" className="showcase-site-work">
+          <div className="showcase-section-title">
+            <span>{copy.projects}</span>
+            <span>01 — 0{settings.projects.length}</span>
+          </div>
+          <div className="showcase-site-projects">
+            {settings.projects.map((project, index) => (
+              <article
+                className="showcase-site-project"
+                key={`${project.title}-${index}`}
+              >
+                <div
+                  className="showcase-project-art"
+                  style={{ backgroundColor: project.color }}
+                >
+                  <span>0{index + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() => onEditProject(index)}
+                    aria-label={`Edit ${project.title}`}
+                  >
+                    Edit ↗
+                  </button>
+                </div>
+                <div className="showcase-project-meta">
+                  <span>{project.type}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="showcase-about" className="showcase-site-about">
+          <span className="showcase-about-label">{copy.about}</span>
+          <p>{settings.about}</p>
+          <div className="showcase-contact-row">
+            <span>{settings.location}</span>
+            <a href={`mailto:${settings.email}`}>{settings.email} ↗</a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="showcase-site-footer">
+        <span>© 2026 {settings.name}</span>
+        <span>{settings.template}</span>
+      </footer>
+    </section>
+  );
+}
+
+function ShowcaseTemplateEditor({
+  variant,
+  settings,
+  updateSetting,
+  updateProject,
+  resetSettings,
+  storageError,
+}) {
+  const [expandedProject, setExpandedProject] = useState(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const copy = SHOWCASE_EDITOR_COPY[variant];
+
+  function editProject(index) {
+    setExpandedProject(index);
+    requestAnimationFrame(() => {
+      document
+        .getElementById(`showcase-project-${index}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  return (
+    <section
+      className={`editor-page showcase-editor-page showcase-editor-page-${variant}`}
+      style={{
+        "--showcase-accent": settings.accent,
+        "--showcase-background": settings.background,
+        "--showcase-text": settings.fontColor,
+        "--showcase-font": settings.font,
+      }}
+    >
+      <div className={`showcase-workspace showcase-workspace-${variant}`}>
+        <header className="showcase-workspace-header">
+          <div>
+            <p className="showcase-workspace-kicker">{copy.kicker}</p>
+            <h1>{copy.title}</h1>
+            <p className="showcase-workspace-intro">{copy.intro}</p>
+          </div>
+          <div className="showcase-workspace-actions">
+            <Link to="/your-projects">Your Projects</Link>
+            <Link to="/homepage">Done editing</Link>
+          </div>
+        </header>
+
+        <div className="showcase-workspace-layout">
+          <form
+            className="showcase-controls"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <section className="showcase-control-section">
+              <div className="showcase-control-heading">
+                <span>01</span>
+                <div>
+                  <h2>Introduction</h2>
+                  <p>Start with the details people should know about you.</p>
+                </div>
+              </div>
+              <label className="showcase-field">
+                Name
+                <input
+                  name="name"
+                  value={settings.name}
+                  onChange={updateSetting}
+                  maxLength={60}
+                />
+              </label>
+              <label className="showcase-field">
+                Logo mark
+                <input
+                  name="logo"
+                  value={settings.logo}
+                  onChange={updateSetting}
+                  maxLength={30}
+                />
+              </label>
+              <label className="showcase-field">
+                Role
+                <input
+                  name="role"
+                  value={settings.role}
+                  onChange={updateSetting}
+                  maxLength={80}
+                />
+              </label>
+              <label className="showcase-field">
+                Introduction
+                <textarea
+                  name="headline"
+                  value={settings.headline}
+                  onChange={updateSetting}
+                  rows={3}
+                  maxLength={180}
+                />
+              </label>
+            </section>
+
+            <section className="showcase-control-section">
+              <div className="showcase-control-heading">
+                <span>02</span>
+                <div>
+                  <h2>{copy.projects}</h2>
+                  <p>{copy.projectsIntro}</p>
+                </div>
+              </div>
+              {settings.projects.map((project, index) => (
+                <div
+                  className="showcase-project-control"
+                  id={`showcase-project-${index}`}
+                  key={index}
+                >
+                  <button
+                    type="button"
+                    className="showcase-project-toggle"
+                    aria-expanded={expandedProject === index}
+                    onClick={() =>
+                      setExpandedProject(
+                        expandedProject === index ? null : index,
+                      )
+                    }
+                  >
+                    <span>0{index + 1}</span>
+                    <strong>{project.title}</strong>
+                    <span>{expandedProject === index ? "Close" : "Edit"} ↗</span>
+                  </button>
+                  {expandedProject === index && (
+                    <div className="showcase-project-fields">
+                      <label className="showcase-field">
+                        Project title
+                        <input
+                          value={project.title}
+                          onChange={(event) =>
+                            updateProject(index, "title", event.target.value)
+                          }
+                        />
+                      </label>
+                      <label className="showcase-field">
+                        Category / year
+                        <input
+                          value={project.type}
+                          onChange={(event) =>
+                            updateProject(index, "type", event.target.value)
+                          }
+                        />
+                      </label>
+                      <label className="showcase-field">
+                        Description
+                        <textarea
+                          rows={3}
+                          value={project.description}
+                          onChange={(event) =>
+                            updateProject(
+                              index,
+                              "description",
+                              event.target.value,
+                            )
+                          }
+                        />
+                      </label>
+                      <label className="showcase-field">
+                        Project link
+                        <input
+                          type="url"
+                          value={project.link}
+                          onChange={(event) =>
+                            updateProject(index, "link", event.target.value)
+                          }
+                          placeholder="https://"
+                        />
+                      </label>
+                      <label className="showcase-color-field">
+                        Project color
+                        <input
+                          type="color"
+                          value={project.color}
+                          onChange={(event) =>
+                            updateProject(index, "color", event.target.value)
+                          }
+                        />
+                      </label>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </section>
+
+            <section className="showcase-control-section">
+              <div className="showcase-control-heading">
+                <span>03</span>
+                <div>
+                  <h2>{copy.about}</h2>
+                  <p>{copy.aboutIntro}</p>
+                </div>
+              </div>
+              <label className="showcase-field">
+                About
+                <textarea
+                  name="about"
+                  value={settings.about}
+                  onChange={updateSetting}
+                  rows={4}
+                  maxLength={240}
+                />
+              </label>
+              <label className="showcase-field">
+                Location
+                <input
+                  name="location"
+                  value={settings.location}
+                  onChange={updateSetting}
+                  maxLength={80}
+                />
+              </label>
+              <label className="showcase-field">
+                Email
+                <input
+                  name="email"
+                  type="email"
+                  value={settings.email}
+                  onChange={updateSetting}
+                  maxLength={100}
+                />
+              </label>
+            </section>
+
+            <section className="showcase-control-section">
+              <div className="showcase-control-heading">
+                <span>04</span>
+                <div>
+                  <h2>{copy.style}</h2>
+                  <p>{copy.styleIntro}</p>
+                </div>
+              </div>
+              <div className="showcase-style-controls">
+                <label className="showcase-color-field">
+                  Accent
+                  <input
+                    name="accent"
+                    type="color"
+                    value={settings.accent}
+                    onChange={updateSetting}
+                  />
+                </label>
+                <label className="showcase-color-field">
+                  Background
+                  <input
+                    name="background"
+                    type="color"
+                    value={settings.background}
+                    onChange={updateSetting}
+                  />
+                </label>
+                <label className="showcase-color-field">
+                  Text
+                  <input
+                    name="fontColor"
+                    type="color"
+                    value={settings.fontColor}
+                    onChange={updateSetting}
+                  />
+                </label>
+              </div>
+              <label className="showcase-field">
+                Font style
+                <select
+                  name="font"
+                  value={settings.font}
+                  onChange={updateSetting}
+                >
+                  {FONT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </section>
+
+            <button
+              className="showcase-reset"
+              type="button"
+              onClick={resetSettings}
+            >
+              Reset to template defaults
+            </button>
+            {storageError && (
+              <p className="storage-error" role="alert">
+                {storageError}
+              </p>
+            )}
+          </form>
+
+          <ShowcasePortfolioCanvas
+            variant={variant}
+            settings={settings}
+            copy={copy}
+            onContact={() => setContactOpen(true)}
+            onEditProject={editProject}
+          />
+        </div>
+      </div>
+      {contactOpen && (
+        <PortfolioContactDialog
+          variant={variant}
+          creatorName={settings.name}
+          creatorEmail={settings.email}
+          accent={settings.accent}
+          onClose={() => setContactOpen(false)}
+        />
+      )}
+    </section>
+  );
+}
+
 function readSettings(templateName, templateStyle, projectId, isNewProject) {
   const resolvedTemplate =
     templateName || TEMPLATE_NAME_BY_STYLE[templateStyle] || undefined;
@@ -1203,6 +1672,23 @@ function Editor() {
           storageError={storageError}
         />
       </section>
+    );
+  }
+
+  if (
+    ["Clean Portfolio", "Visual Story", "Bold Type", "Soft Grid"].includes(
+      settings.template,
+    )
+  ) {
+    return (
+      <ShowcaseTemplateEditor
+        variant={previewStyle}
+        settings={settings}
+        updateSetting={updateSetting}
+        updateProject={updateProject}
+        resetSettings={resetSettings}
+        storageError={storageError}
+      />
     );
   }
 
