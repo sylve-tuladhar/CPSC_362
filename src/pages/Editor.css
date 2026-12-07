@@ -1131,6 +1131,111 @@ a {
   padding: 14px 0 2px 28px;
 }
 
+.showcase-project-editor-dialog {
+  border: 1px solid var(--showcase-accent);
+  border-radius: 12px;
+  color: #17201d;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.showcase-project-editor-dialog h2 {
+  color: inherit;
+  font-family: var(--showcase-font);
+}
+
+.showcase-project-editor-dialog .showcase-workspace-kicker {
+  margin: 0 0 8px;
+}
+
+.showcase-project-editor-dialog .project-editor-description {
+  color: #68716d;
+}
+
+.showcase-project-editor-dialog .showcase-project-fields {
+  padding: 0;
+}
+
+.showcase-project-editor-dialog .showcase-field {
+  color: #53605b;
+}
+
+.showcase-project-editor-dialog .showcase-field input,
+.showcase-project-editor-dialog .showcase-field textarea {
+  border-color: #d5d9d1;
+  color: #17201d;
+  background: #ffffff;
+}
+
+.showcase-project-editor-dialog .showcase-color-field {
+  color: #53605b;
+}
+
+.showcase-project-editor-dialog-visual {
+  border-color: #e78c73;
+  border-radius: 0;
+  color: #fff8f1;
+  background: #1e596c;
+  box-shadow: 9px 9px 0 rgba(231, 140, 115, 0.7);
+}
+
+.showcase-project-editor-dialog-visual .project-editor-description,
+.showcase-project-editor-dialog-visual .showcase-field,
+.showcase-project-editor-dialog-visual .showcase-color-field {
+  color: #e2e8e7;
+}
+
+.showcase-project-editor-dialog-visual .showcase-field input,
+.showcase-project-editor-dialog-visual .showcase-field textarea {
+  border-color: #477486;
+  color: #ffffff;
+  background: #174b5d;
+}
+
+.showcase-project-editor-dialog-bold {
+  border: 2px solid #183153;
+  border-radius: 0;
+  color: #fff8f1;
+  background: #183153;
+  box-shadow: 8px 8px 0 #e8795b;
+}
+
+.showcase-project-editor-dialog-bold .project-editor-description,
+.showcase-project-editor-dialog-bold .showcase-field,
+.showcase-project-editor-dialog-bold .showcase-color-field {
+  color: #e2e8e7;
+}
+
+.showcase-project-editor-dialog-bold .showcase-field input,
+.showcase-project-editor-dialog-bold .showcase-field textarea {
+  border-color: #567087;
+  color: #ffffff;
+  background: #24425f;
+}
+
+.showcase-project-editor-dialog-grid {
+  border-color: #d7d2ef;
+  border-radius: 18px;
+  color: #24345a;
+  box-shadow: 8px 8px 0 #e5e1fa;
+}
+
+.showcase-project-editor-dialog-grid .project-editor-description {
+  color: #68716d;
+}
+
+.showcase-project-editor-done {
+  border-radius: 0;
+  color: #ffffff;
+  background: var(--showcase-accent);
+}
+
+.showcase-project-editor-done:hover {
+  color: var(--showcase-accent);
+  background: transparent;
+  outline: 1px solid var(--showcase-accent);
+}
+
 .showcase-color-field {
   display: flex;
   align-items: center;
@@ -1510,13 +1615,13 @@ a {
 }
 
 .showcase-site-canvas-bold .showcase-site-hero {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.42fr);
   min-height: 310px;
   overflow: hidden;
 }
 
 .showcase-site-canvas-bold .showcase-hero-copy {
-  max-width: 75%;
+  max-width: 100%;
 }
 
 .showcase-site-canvas-bold .showcase-site-hero h2 {
@@ -1528,10 +1633,10 @@ a {
 }
 
 .showcase-site-canvas-bold .showcase-hero-art {
-  position: absolute;
-  right: 7%;
-  bottom: 34px;
-  width: 27%;
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: 100%;
   min-height: 170px;
   opacity: 0.8;
 }
@@ -1636,6 +1741,7 @@ a {
   }
 
   .showcase-site-canvas-bold .showcase-site-hero {
+    grid-template-columns: 1fr;
     min-height: 320px;
   }
 
@@ -1644,9 +1750,10 @@ a {
   }
 
   .showcase-site-canvas-bold .showcase-hero-art {
-    right: 22px;
-    bottom: 22px;
-    width: 34%;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
     min-height: 100px;
   }
 
@@ -2445,6 +2552,11 @@ a {
   max-height: 90vh;
   overflow-y: auto;
   padding: 30px;
+  border: 1px solid var(--contact-accent);
+  border-radius: 12px;
+  color: #17201d;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
   text-align: left;
 }
 
@@ -2465,6 +2577,29 @@ a {
   color: #18314f;
   background: #f6dcd4;
   box-shadow: 8px 8px 0 #e07a5f;
+}
+
+.portfolio-contact-dialog-visual {
+  border-color: #e78c73;
+  border-radius: 0;
+  color: #fff8f1;
+  background: #1e596c;
+  box-shadow: 9px 9px 0 rgba(231, 140, 115, 0.7);
+}
+
+.portfolio-contact-dialog-bold {
+  border: 2px solid #183153;
+  border-radius: 0;
+  color: #fff8f1;
+  background: #183153;
+  box-shadow: 8px 8px 0 #e8795b;
+}
+
+.portfolio-contact-dialog-grid {
+  border-color: #d7d2ef;
+  border-radius: 18px;
+  color: #24345a;
+  box-shadow: 8px 8px 0 #e5e1fa;
 }
 
 .portfolio-contact-dialog-zine .portfolio-contact-header h2 {
@@ -2624,6 +2759,27 @@ a {
 
 .portfolio-contact-dialog-zine .portfolio-contact-note {
   color: #526371;
+}
+
+.portfolio-contact-dialog-visual .portfolio-contact-recipient,
+.portfolio-contact-dialog-visual .portfolio-contact-note,
+.portfolio-contact-dialog-bold .portfolio-contact-recipient,
+.portfolio-contact-dialog-bold .portfolio-contact-note {
+  color: #d5e0e3;
+}
+
+.portfolio-contact-dialog-visual .portfolio-contact-field,
+.portfolio-contact-dialog-bold .portfolio-contact-field {
+  color: #e2e8e7;
+}
+
+.portfolio-contact-dialog-visual .portfolio-contact-field input,
+.portfolio-contact-dialog-visual .portfolio-contact-field textarea,
+.portfolio-contact-dialog-bold .portfolio-contact-field input,
+.portfolio-contact-dialog-bold .portfolio-contact-field textarea {
+  border-color: #567087;
+  color: #17201d;
+  background: #fff8f1;
 }
 
 @media (max-width: 900px) {

@@ -1139,6 +1139,8 @@ function ShowcasePortfolioCanvas({
   variant,
   settings,
   copy,
+  expandedProject,
+  contactOpen,
   onContact,
   onEditProject,
 }) {
@@ -1163,7 +1165,14 @@ function ShowcasePortfolioCanvas({
         <div>
           <a href="#showcase-work">Work</a>
           <a href="#showcase-about">About</a>
-          <button type="button" onClick={onContact}>Contact ↗</button>
+          <button
+            type="button"
+            onClick={onContact}
+            aria-haspopup="dialog"
+            aria-expanded={contactOpen}
+          >
+            Contact ↗
+          </button>
         </div>
       </nav>
 
@@ -1204,6 +1213,8 @@ function ShowcasePortfolioCanvas({
                     type="button"
                     onClick={() => onEditProject(index)}
                     aria-label={`Edit ${project.title}`}
+                    aria-haspopup="dialog"
+                    aria-expanded={expandedProject === index}
                   >
                     Edit ↗
                   </button>
@@ -1236,6 +1247,110 @@ function ShowcasePortfolioCanvas({
   );
 }
 
+function ShowcaseProjectDialog({
+  variant,
+  project,
+  projectIndex,
+  updateProject,
+  onClose,
+}) {
+  if (!project) return null;
+
+  return (
+    <div
+      className="project-editor-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className={`project-editor-dialog showcase-project-editor-dialog showcase-project-editor-dialog-${variant}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="showcase-project-editor-title"
+      >
+        <div className="project-editor-dialog-header">
+          <div>
+            <p className="showcase-workspace-kicker">
+              Project {String(projectIndex + 1).padStart(2, "0")}
+            </p>
+            <h2 id="showcase-project-editor-title">Edit project</h2>
+          </div>
+          <button
+            type="button"
+            className="project-editor-close"
+            onClick={onClose}
+            aria-label="Close project editor"
+          >
+            ×
+          </button>
+        </div>
+        <p className="project-editor-description">
+          Add the details visitors should see when they explore this work.
+        </p>
+        <div className="showcase-project-fields">
+          <label className="showcase-field">
+            Project title
+            <input
+              value={project.title}
+              onChange={(event) =>
+                updateProject(projectIndex, "title", event.target.value)
+              }
+            />
+          </label>
+          <label className="showcase-field">
+            Category / year
+            <input
+              value={project.type}
+              onChange={(event) =>
+                updateProject(projectIndex, "type", event.target.value)
+              }
+            />
+          </label>
+          <label className="showcase-field">
+            Description
+            <textarea
+              rows={5}
+              value={project.description}
+              onChange={(event) =>
+                updateProject(projectIndex, "description", event.target.value)
+              }
+            />
+          </label>
+          <label className="showcase-field">
+            Project link
+            <input
+              type="url"
+              value={project.link}
+              onChange={(event) =>
+                updateProject(projectIndex, "link", event.target.value)
+              }
+              placeholder="https://"
+            />
+          </label>
+          <label className="showcase-color-field">
+            Project color
+            <input
+              type="color"
+              value={project.color}
+              onChange={(event) =>
+                updateProject(projectIndex, "color", event.target.value)
+              }
+            />
+          </label>
+        </div>
+        <button
+          type="button"
+          className="project-editor-done showcase-project-editor-done"
+          onClick={onClose}
+        >
+          Save project
+        </button>
+      </section>
+    </div>
+  );
+}
+
 function ShowcaseTemplateEditor({
   variant,
   settings,
@@ -1247,14 +1362,11 @@ function ShowcaseTemplateEditor({
   const [expandedProject, setExpandedProject] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
   const copy = SHOWCASE_EDITOR_COPY[variant];
+  const activeProject =
+    expandedProject === null ? null : settings.projects[expandedProject];
 
   function editProject(index) {
     setExpandedProject(index);
-    requestAnimationFrame(() => {
-      document
-        .getElementById(`showcase-project-${index}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
   }
 
   return (
@@ -1343,7 +1455,6 @@ function ShowcaseTemplateEditor({
               {settings.projects.map((project, index) => (
                 <div
                   className="showcase-project-control"
-                  id={`showcase-project-${index}`}
                   key={index}
                 >
                   <button
@@ -1358,65 +1469,8 @@ function ShowcaseTemplateEditor({
                   >
                     <span>0{index + 1}</span>
                     <strong>{project.title}</strong>
-                    <span>{expandedProject === index ? "Close" : "Edit"} ↗</span>
+                    <span>Edit ↗</span>
                   </button>
-                  {expandedProject === index && (
-                    <div className="showcase-project-fields">
-                      <label className="showcase-field">
-                        Project title
-                        <input
-                          value={project.title}
-                          onChange={(event) =>
-                            updateProject(index, "title", event.target.value)
-                          }
-                        />
-                      </label>
-                      <label className="showcase-field">
-                        Category / year
-                        <input
-                          value={project.type}
-                          onChange={(event) =>
-                            updateProject(index, "type", event.target.value)
-                          }
-                        />
-                      </label>
-                      <label className="showcase-field">
-                        Description
-                        <textarea
-                          rows={3}
-                          value={project.description}
-                          onChange={(event) =>
-                            updateProject(
-                              index,
-                              "description",
-                              event.target.value,
-                            )
-                          }
-                        />
-                      </label>
-                      <label className="showcase-field">
-                        Project link
-                        <input
-                          type="url"
-                          value={project.link}
-                          onChange={(event) =>
-                            updateProject(index, "link", event.target.value)
-                          }
-                          placeholder="https://"
-                        />
-                      </label>
-                      <label className="showcase-color-field">
-                        Project color
-                        <input
-                          type="color"
-                          value={project.color}
-                          onChange={(event) =>
-                            updateProject(index, "color", event.target.value)
-                          }
-                        />
-                      </label>
-                    </div>
-                  )}
                 </div>
               ))}
             </section>
@@ -1531,11 +1585,22 @@ function ShowcaseTemplateEditor({
             variant={variant}
             settings={settings}
             copy={copy}
+            expandedProject={expandedProject}
+            contactOpen={contactOpen}
             onContact={() => setContactOpen(true)}
             onEditProject={editProject}
           />
         </div>
       </div>
+      {activeProject && (
+        <ShowcaseProjectDialog
+          variant={variant}
+          project={activeProject}
+          projectIndex={expandedProject}
+          updateProject={updateProject}
+          onClose={() => setExpandedProject(null)}
+        />
+      )}
       {contactOpen && (
         <PortfolioContactDialog
           variant={variant}
