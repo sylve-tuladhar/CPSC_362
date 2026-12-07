@@ -613,14 +613,15 @@
 }
 
 .gallery-preview-bold .gallery-demo-hero {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 0.5fr);
+}
+
+.gallery-preview-bold .gallery-demo-copy {
+  min-width: 0;
 }
 
 .gallery-preview-bold .gallery-demo-hero-art {
-  position: absolute;
-  right: 22px;
-  bottom: 145px;
-  width: 30%;
+  width: 100%;
   min-height: 120px;
   opacity: 0.75;
 }
@@ -881,6 +882,10 @@
 
   .gallery-demo-hero h2 {
     font-size: 24px;
+  }
+
+  .gallery-preview-bold .gallery-demo-hero {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gallery-modal-arrow {
